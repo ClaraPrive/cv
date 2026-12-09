@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clara Privé Chávarri — Periodista & Diseñadora Gráfica</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías editoriales y modernas: Playfair Display para titulares periodísticos e Inter para lectura limpia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            editorial: {
+              bg: '#E7E7E7',        // Alabaster Grey: Fondo principal limpio y editorial
+              ink: '#485696',       // Dusk Blue: Color dominante para titulares y estructura
+              muted: '#364173',     // Tono derivado oscuro de Dusk Blue para lectura secundaria
+              accent: '#F24C00',    // Molten Orange: Color de acento vibrante y llamadas a la acción
+              spice: '#FC7A1E',     // Pumpkin Spice: Acentos cálidos, badges y estados activos
+              apricot: '#F9C784',   // Apricot Cream: Fondos secundarios suaves y etiquetas
+              border: '#D1D1D6',    // Borde armónico sobre Alabaster Grey
+              card: '#F7F7F7'       // Blanco roto luminoso para máximo contraste de tarjetas
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       ESTILOS PERSONALIZADOS PARA EL COMPONENTE DE CARTERA Y TARJETA DE PERFIL
+       Adaptado del código original proporcionado manteniendo la mecánica y estética
+       ========================================================================== */
+    .voc-wrapper-super {
+      display: block;
+      width: 100%;
+      container-type: inline-size;
+    }
+
+    .voc-wrapper-super,
+    .voc-wrapper-super *,
+    .voc-wrapper-super *::before,
+    .voc-wrapper-super *::after {
+      box-sizing: border-box;
+    }
+
+    .voc-ct-fila-super {
+      --voc-ct-cw: min(300px, calc(100vw - 48px));
+      --voc-ct-h: calc(var(--voc-ct-cw) / 1.45);
+      --voc-ct-peek: calc(var(--voc-ct-cw) * 0.1);
+      --voc-ct-bolsillo: 64px;
+      --voc-ct-hundida: calc(var(--voc-ct-h) + 40px - var(--voc-ct-bolsillo) + 6px);
+      --voc-ct-tilt: -1.4deg;
+      display: flex;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .voc-ct-fila-super {
+        justify-content: flex-start;
+      }
+    }
+
+    @supports (width: 1cqw) {
+      .voc-ct-fila-super {
+        --voc-ct-cw: min(300px, calc(100cqw - 28px));
+      }
+    }
+
+    .voc-wrapper-super[data-lado="izquierda"] .voc-ct-fila-super {
+      --voc-ct-tilt: -1.6deg;
+    }
+
+    .voc-ct-cartera-super {
+      position: relative;
+      width: calc(var(--voc-ct-cw) + 28px);
+      height: calc(var(--voc-ct-h) + 44px);
+      clip-path: inset(-40px -40px 0 -40px);
+    }
+
+    .voc-ct-fondo-super {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      height: calc(var(--voc-ct-bolsillo) + 26px);
+      border-radius: 14px 14px 0 0;
+      background: #2D3766;
+      box-shadow: inset 0 1px 0 rgba(231, 231, 231, 0.18);
+    }
+
+    .voc-ct-tarjeta-super {
+      position: absolute;
+      left: 14px;
+      top: 0;
+      z-index: 2;
+      width: var(--voc-ct-cw);
+      height: var(--voc-ct-h);
+      transform: translateY(0) rotate(var(--voc-ct-tilt));
+      transform-origin: 50% 100%;
+      animation: voc-sale-super 7s cubic-bezier(0.2, 0.85, 0.2, 1) 0.4s infinite alternate both;
+      cursor: pointer;
+    }
+
+    /* Al pasar el ratón o tocar, la tarjeta sale completamente y se detiene para ver bien la foto */
+    .voc-ct-cartera-super:hover .voc-ct-tarjeta-super {
+      animation-play-state: paused;
+      transform: translateY(-6px) rotate(0deg);
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .voc-ct-frente-super {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      height: var(--voc-ct-bolsillo);
+      border-radius: 12px 12px 0 0;
+      background: linear-gradient(180deg, #5665AB, #485696);
+      box-shadow: 0 -8px 16px -6px rgba(45, 55, 102, 0.45), inset 0 1px 0 rgba(231, 231, 231, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .voc-ct-frente-super::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1.5px dashed #F9C784;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    /* Tarjeta tipo Pase de Prensa / Credencial Editorial con la foto de Clara */
+    .voc-ct-cara-super {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      width: var(--voc-ct-cw);
+      height: var(--voc-ct-h);
+      border-radius: calc(var(--voc-ct-cw) * 0.042);
+      background: #485696;
+      color: #E7E7E7;
+      box-shadow:
+        0 -4px 10px -2px rgba(45, 55, 102, 0.25),
+        0 12px 22px -8px rgba(45, 55, 102, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    /* Brillo satinado PVC realista sobre la foto */
+    .voc-ct-cara-super::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.04) 45%,
+        rgba(0, 0, 0, 0.25) 100%
+      );
+    }
+
+    .voc-foto-perfil {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      z-index: 1;
+    }
+
+    @keyframes voc-sale-super {
+      0%, 12% {
+        transform: translateY(var(--voc-ct-hundida)) rotate(0deg);
+      }
+      45%, 100% {
+        transform: translateY(0) rotate(var(--voc-ct-tilt));
+      }
+    }
+
+    /* Detalle sutil de cuadrícula editorial de fondo en tono Dusk Blue / Apricot */
+    .bg-editorial-grid {
+      background-image: radial-gradient(#485696 0.7px, transparent 0.7px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+
+<body class="bg-editorial-bg text-[#232A4A] font-sans antialiased selection:bg-[#F24C00] selection:text-[#FFFFFF]">
+
+  <!-- Barra superior de navegación editorial -->
+  <header class="sticky top-0 z-40 bg-[#E7E7E7]/90 backdrop-blur-md border-b border-editorial-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#F24C00] inline-block"></span>
+        <span class="font-serif font-bold tracking-tight text-sm sm:text-base text-[#485696]">CLARA PRIVÉ CHÁVARRI</span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-[#485696]">
+        <a href="#sobre-mi" class="hover:text-[#F24C00] transition-colors" data-i18n="navProfile">Perfil</a>
+        <a href="#experiencia" class="hover:text-[#F24C00] transition-colors" data-i18n="navExp">Experiencia</a>
+        <a href="#educacion" class="hover:text-[#F24C00] transition-colors" data-i18n="navEdu">Educación</a>
+        <a href="#proyectos" class="hover:text-[#F24C00] transition-colors" data-i18n="navProj">Proyectos</a>
+        <a href="#habilidades" class="hover:text-[#F24C00] transition-colors" data-i18n="navSkills">Habilidades</a>
+      </nav>
+
+      <!-- Selector de idioma ES / EN para aprovechar su perfil bilingüe -->
+      <div class="flex items-center gap-2">
+        <button
+          id="lang-toggle"
+          onclick="toggleLanguage()"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold border border-[#485696]/30 bg-[#F7F7F7] text-[#485696] hover:border-[#F24C00] hover:text-[#F24C00] transition-all shadow-sm cursor-pointer"
+          aria-label="Cambiar idioma entre Español e Inglés"
+        >
+          ES / <span class="text-[#FC7A1E]">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-14">
+
+    <!-- =====================================================================
+         SECCIÓN HERO: TARJETA EN CARTERA A LA IZQUIERDA + NOMBRE Y BIO AL LADO
+         ===================================================================== -->
+    <section id="sobre-mi" class="bg-[#F7F7F7] rounded-3xl border border-editorial-border shadow-sm overflow-hidden">
+      <!-- Cabecera estilo portada de periódico -->
+      <div class="px-6 py-2.5 border-b border-editorial-border bg-[#F9C784]/55 flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-widest text-[#485696] font-bold">
+        <span data-i18n="edition">Edición Digital • Portfolio & Currículum</span>
+        <span>Cantabria • Pamplona • España</span>
+      </div>
+
+      <div class="p-6 sm:p-10 bg-editorial-grid">
+        <div class="flex flex-col md:flex-row items-center md:items-end gap-8 lg:gap-12">
+
+          <!-- Columna Izquierda: Tarjeta animada saliendo de la cartera con la foto de Clara -->
+          <div class="w-full md:w-auto flex-shrink-0 flex flex-col items-center">
+            <div class="voc-wrapper-super" data-lado="izquierda" role="img" aria-label="Tarjeta identificativa de Clara Privé Chávarri saliendo de la cartera">
+              <div class="voc-ct-fila-super">
+                <div class="voc-ct-cartera-super" title="Pasa el cursor para detener la tarjeta">
+                  <div class="voc-ct-fondo-super"></div>
+                  <div class="voc-ct-tarjeta-super">
+                    <span class="voc-ct-cara-super">
+                      <!-- Foto de perfil proporcionada con fallback elegante -->
+                      <img
+                        src="https://media.licdn.com/dms/image/v2/D4E03AQFO1CSrzjg6xQ/profile-displayphoto-scale_400_400/B4EZ5uv.hHHQAk-/0/1779974534824?e=1797465600&v=beta&t=VCZgol4mJhYkhuLc1ydxYj6DzDDafJgvwHJ77WNN_MI"
+                        alt="Fotografía de perfil de Clara Privé Chávarri"
+                        class="voc-foto-perfil"
+                        onerror="this.onerror=null; this.src='https://placehold.co/400x400/485696/E7E7E7?text=Clara+Priv%C3%A9';"
+                      />
+                    </span>
+                  </div>
+                  <div class="voc-ct-frente-super">
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-[#F9C784] font-bold z-10">
+                      CLARA PRIVÉ
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="mt-2.5 text-[11px] text-[#485696]/80 italic font-medium" data-i18n="cardHint">
+              Pasa el cursor sobre la tarjeta para fijarla
+            </span>
+          </div>
+
+          <!-- Columna Derecha: Nombre y Apellidos + Titular Profesional + Contacto -->
+          <div class="flex-1 text-center md:text-left space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F9C784] border border-[#FC7A1E]/40 text-[#232A4A] text-xs font-bold tracking-wide uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#F24C00] animate-pulse"></span>
+              <span data-i18n="roleTag">Periodista & Diseñadora Gráfica</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-[#485696] leading-[1.08]">
+              Clara Privé Chávarri
+            </h1>
+
+            <p class="text-sm sm:text-base text-[#232A4A]/90 leading-relaxed max-w-2xl" data-i18n="bio">
+              Graduada en el Programa Bilingüe de Periodismo y Diploma en Periodismo Global por la Universidad de Navarra. Apasionada por el diseño editorial, la narrativa visual y el desarrollo web (HTML/CSS), actualmente formo parte de la sección de diseño en <strong class="text-[#485696]">El Diario Montañés</strong>, combinando rigor periodístico e impacto visual para crear historias digitales memorables.
+            </p>
+
+            <!-- Botones de contacto rápido con copia al portapapeles -->
+            <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <a
+                href="mailto:clara.privech@gmail.com"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#485696] text-[#FFFFFF] text-xs sm:text-sm font-medium hover:bg-[#F24C00] transition-colors shadow-sm"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                clara.privech@gmail.com
+              </a>
+
+              <button
+                onclick="copyText('clara.privech@gmail.com', 'Correo copiado')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#F9C784]/65 border border-[#FC7A1E]/40 text-[#232A4A] text-xs sm:text-sm font-semibold hover:bg-[#F9C784] transition-colors cursor-pointer"
+                title="Copiar correo electrónico"
+              >
+                <svg class="w-4 h-4 text-[#F24C00]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span data-i18n="copyEmail">Copiar email</span>
+              </button>
+
+              <a
+                href="tel:+34675477979"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-editorial-border text-[#485696] text-xs sm:text-sm font-semibold hover:border-[#F24C00] hover:text-[#F24C00] transition-colors"
+              >
+                <svg class="w-4 h-4 text-[#FC7A1E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                +34 675 477 979
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CUERPO PRINCIPAL EN DOS COLUMNAS (ESTILO MAQUETACIÓN DE PRENSA)
+         ===================================================================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+
+      <!-- COLUMNA PRINCIPAL (8 columnas): Experiencia Profesional + Proyectos y Premios -->
+      <div class="lg:col-span-8 space-y-12">
+
+        <!-- EXPERIENCIA PROFESIONAL -->
+        <section id="experiencia" class="space-y-6">
+          <div class="flex items-center gap-3 border-b-2 border-[#485696] pb-2">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#485696]" data-i18n="expTitle">
+              Experiencia Profesional
+            </h2>
+            <span class="text-xs font-mono uppercase text-[#F24C00] font-bold ml-auto">01 / CAREER</span>
+          </div>
+
+          <div class="relative border-l-2 border-[#485696]/35 ml-3 space-y-8 pl-6 sm:pl-8 py-1">
+
+            <!-- Puesto 1: El Diario Montañés -->
+            <article class="relative group">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-[#F24C00] ring-4 ring-[#E7E7E7]"></span>
+              <div class="bg-[#F7F7F7] p-5 sm:p-6 rounded-2xl border border-editorial-border shadow-sm group-hover:border-[#FC7A1E] transition-colors">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#F24C00]" data-i18n="exp1Date">
+                    Octubre 2024 — Actualidad
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F9C784] text-[#232A4A]">
+                    Cantabria, España
+                  </span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold text-[#485696]" data-i18n="exp1Role">
+                  Periodista y Diseñadora Gráfica
+                </h3>
+                <p class="text-sm font-semibold text-[#FC7A1E] mb-3">El Diario Montañés (Grupo Vocento)</p>
+                <p class="text-sm text-[#232A4A]/85 leading-relaxed" data-i18n="exp1Desc">
+                  Integrante de la sección de diseño del periódico. Conceptualización visual, maquetación editorial, infografía y desarrollo de formatos especiales digitales con HTML, CSS y herramientas de visualización de datos para potenciar el storytelling periodístico.
+                </p>
+              </div>
+            </article>
+
+            <!-- Puesto 2: XX Jornadas de Corresponsales de Guerra -->
+            <article class="relative group">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-[#485696] ring-4 ring-[#E7E7E7]"></span>
+              <div class="bg-[#F7F7F7] p-5 sm:p-6 rounded-2xl border border-editorial-border shadow-sm group-hover:border-[#FC7A1E] transition-colors">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#F24C00]" data-i18n="exp2Date">
+                    Septiembre 2024
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F9C784]/80 text-[#232A4A]" data-i18n="exp2Loc">
+                    Ejército de Tierra
+                  </span>
+                </div>
+                <h3 class="text-lg font-bold text-[#485696]" data-i18n="exp2Role">
+                  XX Jornadas de Corresponsales de Guerra
+                </h3>
+                <p class="text-sm font-semibold text-[#232A4A]/75" data-i18n="exp2Org">Ejército Español</p>
+              </div>
+            </article>
+
+            <!-- Puesto 3: Prácticas Departamento de Comunicación del Ejército -->
+            <article class="relative group">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-[#FC7A1E] ring-4 ring-[#E7E7E7]"></span>
+              <div class="bg-[#F7F7F7] p-5 sm:p-6 rounded-2xl border border-editorial-border shadow-sm group-hover:border-[#FC7A1E] transition-colors">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#F24C00]" data-i18n="exp3Date">
+                    Junio 2024 — Julio 2024
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F9C784]/80 text-[#232A4A]" data-i18n="exp3Badge">
+                    Prácticas Extracurriculares
+                  </span>
+                </div>
+                <h3 class="text-lg font-bold text-[#485696]" data-i18n="exp3Role">
+                  Departamento de Comunicación del Ejército
+                </h3>
+                <p class="text-sm font-semibold text-[#232A4A]/75" data-i18n="exp3Org">Ejército Español</p>
+              </div>
+            </article>
+
+            <!-- Puesto 4: Social Media Manager Iruña Rugby Club -->
+            <article class="relative group">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-[#485696] ring-4 ring-[#E7E7E7]"></span>
+              <div class="bg-[#F7F7F7] p-5 sm:p-6 rounded-2xl border border-editorial-border shadow-sm group-hover:border-[#FC7A1E] transition-colors">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#F24C00]">
+                    2024 — 2025
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F9C784]/80 text-[#232A4A]">
+                    Pamplona
+                  </span>
+                </div>
+                <h3 class="text-lg font-bold text-[#485696]">
+                  Social Media Manager — Iruña Rugby Club Femenino
+                </h3>
+                <p class="text-sm font-semibold text-[#232A4A]/75">Iruña Rugby Club</p>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- PROYECTOS DESTACADOS, PREMIOS Y OTRAS EXPERIENCIAS -->
+        <section id="proyectos" class="space-y-6">
+          <div class="flex items-center gap-3 border-b-2 border-[#485696] pb-2">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#485696]" data-i18n="projTitle">
+              Proyectos, Premios y Méritos
+            </h2>
+            <span class="text-xs font-mono uppercase text-[#F24C00] font-bold ml-auto">02 / PORTFOLIO</span>
+          </div>
+
+          <!-- Tarjetas interactivas con los 3 enlaces directos del CV -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- Proyecto 1: TFG con Matrícula de Honor -->
+            <a
+              href="https://claraprive.github.io/Hutopia.es/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group bg-[#F7F7F7] p-5 rounded-2xl border border-editorial-border shadow-sm hover:shadow-md hover:border-[#F24C00] transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md bg-[#F9C784] text-[#232A4A] text-[11px] font-bold uppercase">
+                    2024 • Honors
+                  </span>
+                  <svg class="w-4 h-4 text-[#485696] group-hover:text-[#F24C00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <h3 class="font-bold text-[#485696] text-base mb-1.5 group-hover:text-[#F24C00] transition-colors" data-i18n="proj1Title">
+                  Matrícula de Honor en Trabajo Fin de Grado
+                </h3>
+                <p class="text-xs text-[#232A4A]/80 leading-relaxed" data-i18n="proj1Desc">
+                  Proyecto web periodístico interactivo: Hutopia.es. Diseño, narrativa digital y desarrollo web.
+                </p>
+              </div>
+              <span class="mt-4 text-xs font-bold text-[#F24C00] inline-flex items-center gap-1">
+                claraprive.github.io/Hutopia.es →
+              </span>
+            </a>
+
+            <!-- Proyecto 2: Premio Mejor Corto Documental -->
+            <a
+              href="https://youtu.be/0oAmr_dlDgw?si=6GbDyWoByRpIpwOU"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group bg-[#F7F7F7] p-5 rounded-2xl border border-editorial-border shadow-sm hover:shadow-md hover:border-[#F24C00] transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md bg-[#F24C00] text-[#FFFFFF] text-[11px] font-bold uppercase">
+                    2024 • Award
+                  </span>
+                  <svg class="w-4 h-4 text-[#485696] group-hover:text-[#F24C00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h3 class="font-bold text-[#485696] text-base mb-1.5 group-hover:text-[#F24C00] transition-colors" data-i18n="proj2Title">
+                  Premio al Mejor Corto Documental
+                </h3>
+                <p class="text-xs text-[#232A4A]/80 leading-relaxed" data-i18n="proj2Desc">
+                  Cortometraje documental sobre adicciones (2024). Guion, realización y edición audiovisual.
+                </p>
+              </div>
+              <span class="mt-4 text-xs font-bold text-[#F24C00] inline-flex items-center gap-1">
+                Ver en YouTube →
+              </span>
+            </a>
+
+            <!-- Proyecto 3: Matrícula de Honor Edición Digital -->
+            <a
+              href="https://inteligenciaartificialorartificialintelligence.wordpress.com/ia/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group bg-[#F7F7F7] p-5 rounded-2xl border border-editorial-border shadow-sm hover:shadow-md hover:border-[#F24C00] transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md bg-[#F9C784] text-[#232A4A] text-[11px] font-bold uppercase">
+                    2023 • Honors
+                  </span>
+                  <svg class="w-4 h-4 text-[#485696] group-hover:text-[#F24C00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <h3 class="font-bold text-[#485696] text-base mb-1.5 group-hover:text-[#F24C00] transition-colors" data-i18n="proj3Title">
+                  Matrícula de Honor en Edición Digital
+                </h3>
+                <p class="text-xs text-[#232A4A]/80 leading-relaxed" data-i18n="proj3Desc">
+                  Especial multimedia sobre Inteligencia Artificial desarrollado en WordPress y formatos digitales.
+                </p>
+              </div>
+              <span class="mt-4 text-xs font-bold text-[#F24C00] inline-flex items-center gap-1">
+                Explorar publicación →
+              </span>
+            </a>
+          </div>
+
+          <!-- Lista de otros méritos universitarios -->
+          <div class="bg-[#F7F7F7] p-6 rounded-2xl border border-editorial-border shadow-sm">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#FC7A1E] mb-4" data-i18n="otherTitle">
+              Participación y Reconocimientos Académicos
+            </h4>
+            <ul class="space-y-3 text-sm text-[#232A4A]/90">
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#F24C00] flex-shrink-0"></span>
+                <span data-i18n="other1">Participación en <strong class="text-[#485696]">"Joint Decision"</strong> en la Universidad de Navarra (2023).</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#F24C00] flex-shrink-0"></span>
+                <span data-i18n="other2">Miembro del <strong class="text-[#485696]">Club de Defensa y Seguridad</strong> de la Universidad de Navarra (2021–2023).</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#F24C00] flex-shrink-0"></span>
+                <span data-i18n="other3"><strong class="text-[#485696]">Delegada de curso</strong> en 2º año de grado universitario (2021–2022).</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#F24C00] flex-shrink-0"></span>
+                <span data-i18n="other4"><strong class="text-[#485696]">Premio en el certamen Vidiomas</strong> de ISSA School — Universidad de Navarra (2018).</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- COLUMNA LATERAL (4 columnas): Educación, Habilidades Técnicas e Idiomas -->
+      <aside class="lg:col-span-4 space-y-10">
+
+        <!-- EDUCACIÓN -->
+        <section id="educacion" class="bg-[#F7F7F7] p-6 rounded-2xl border border-editorial-border shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-editorial-border pb-3">
+            <h2 class="font-serif text-xl font-bold tracking-tight text-[#485696]" data-i18n="eduTitle">Educación</h2>
+            <span class="text-[11px] font-mono text-[#F24C00] font-bold">03 / EDU</span>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#F24C00]">2020 — 2024</span>
+              <h3 class="font-bold text-sm text-[#485696] mt-0.5" data-i18n="edu1Title">
+                Programa Bilingüe de Periodismo (en Inglés) + Diploma en Periodismo Global
+              </h3>
+              <p class="text-xs text-[#232A4A]/75 mt-0.5">Universidad de Navarra, Pamplona</p>
+            </div>
+
+            <div class="pt-4 border-t border-editorial-border">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#FC7A1E]">Junio 2023</span>
+              <h3 class="font-bold text-sm text-[#485696] mt-0.5" data-i18n="edu2Title">
+                Estudio Intercultural (Intercultural Study)
+              </h3>
+              <p class="text-xs text-[#232A4A]/75 mt-0.5">University of Miami, Florida (EE. UU.)</p>
+            </div>
+
+            <div class="pt-4 border-t border-editorial-border">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#FC7A1E]">2022 — 2023</span>
+              <h3 class="font-bold text-sm text-[#485696] mt-0.5" data-i18n="edu3Title">
+                Intercambio Programa Erasmus
+              </h3>
+              <p class="text-xs text-[#232A4A]/75 mt-0.5">University of Stirling, Escocia (Reino Unido)</p>
+            </div>
+
+            <div class="pt-4 border-t border-editorial-border">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#FC7A1E]">Secundaria</span>
+              <h3 class="font-bold text-sm text-[#485696] mt-0.5">
+                La Salle Saint Bernard School
+              </h3>
+              <p class="text-xs text-[#232A4A]/75 mt-0.5">Bayonne, Francia (Grade 2 of Secondary School)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- HABILIDADES Y HERRAMIENTAS -->
+        <section id="habilidades" class="bg-[#F7F7F7] p-6 rounded-2xl border border-editorial-border shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-editorial-border pb-3">
+            <h2 class="font-serif text-xl font-bold tracking-tight text-[#485696]" data-i18n="skillsTitle">Habilidades</h2>
+            <span class="text-[11px] font-mono text-[#F24C00] font-bold">04 / TOOLS</span>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#232A4A]/65 mb-2" data-i18n="skillCatDesign">
+                Diseño Editorial & Creatividad
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-[#485696] text-[#FFFFFF] text-xs font-medium">Adobe InDesign</span>
+                <span class="px-3 py-1.5 rounded-lg bg-[#485696] text-[#FFFFFF] text-xs font-medium">Adobe Illustrator</span>
+                <span class="px-3 py-1.5 rounded-lg bg-[#485696] text-[#FFFFFF] text-xs font-medium">Adobe Photoshop</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#232A4A]/65 mb-2" data-i18n="skillCatWeb">
+                Web & Visualización de Datos
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-[#F24C00] text-[#FFFFFF] text-xs font-semibold">HTML</span>
+                <span class="px-3 py-1.5 rounded-lg bg-[#F24C00] text-[#FFFFFF] text-xs font-semibold">CSS</span>
+                <span class="px-3 py-1.5 rounded-lg bg-[#F9C784] text-[#232A4A] text-xs font-semibold">Datawrapper</span>
+                <span class="px-3 py-1.5 rounded-lg bg-[#F9C784] text-[#232A4A] text-xs font-semibold">WordPress</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#232A4A]/65 mb-2" data-i18n="skillCatVideo">
+                Vídeo & Motion Graphics
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-[#FC7A1E]/20 border border-[#FC7A1E]/40 text-[#232A4A] text-xs font-semibold">Adobe After Effects</span>
+                <span class="px-3 py-1.5 rounded-lg bg-[#FC7A1E]/20 border border-[#FC7A1E]/40 text-[#232A4A] text-xs font-semibold">DaVinci Resolve</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- IDIOMAS -->
+        <section class="bg-[#485696] text-[#FFFFFF] p-6 rounded-2xl shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-[#E7E7E7]/20 pb-3">
+            <h2 class="font-serif text-xl font-bold tracking-tight" data-i18n="langTitle">Idiomas</h2>
+            <span class="text-[11px] font-mono text-[#F9C784] font-bold">05 / LANG</span>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="font-bold text-sm" data-i18n="langEs">Español</p>
+                <p class="text-xs text-[#E7E7E7]/80" data-i18n="native">Nativo</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-[#F9C784]/20 border border-[#F9C784] text-xs font-mono text-[#F9C784] font-semibold">C2 / Native</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-[#E7E7E7]/15">
+              <div>
+                <p class="font-bold text-sm" data-i18n="langFr">Francés</p>
+                <p class="text-xs text-[#E7E7E7]/80" data-i18n="native2">Nativo</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-[#F9C784]/20 border border-[#F9C784] text-xs font-mono text-[#F9C784] font-semibold">C2 / Native</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-[#E7E7E7]/15">
+              <div>
+                <p class="font-bold text-sm" data-i18n="langEn">Inglés</p>
+                <p class="text-xs text-[#E7E7E7]/80">TOEFL 96 (Nov. 2021)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-[#F24C00] text-[#FFFFFF] text-xs font-mono font-bold">Bilingual</span>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="border-t border-editorial-border bg-[#F7F7F7] mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#232A4A]/80">
+      <p class="font-serif font-bold text-[#485696] text-sm">Clara Privé Chávarri</p>
+      <div class="flex items-center gap-5 font-medium">
+        <a href="mailto:clara.privech@gmail.com" class="hover:text-[#F24C00] transition-colors">clara.privech@gmail.com</a>
+        <span class="text-[#FC7A1E]">•</span>
+        <a href="tel:+34675477979" class="hover:text-[#F24C00] transition-colors">+34 675 477 979</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notificación Toast no intrusiva para acciones de copia -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-[#485696] text-[#FFFFFF] text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 border border-[#FC7A1E]"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#F9C784]"></span>
+    <span id="toast-msg">Copiado al portapapeles</span>
+  </div>
+
+  <script>
+    // Función segura para copiar texto al portapapeles compatible con iframes
+    function copyText(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        console.error('Error al copiar:', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    // Diccionario bilingüe Español / Inglés para alternar el CV completo
+    let currentLang = 'es';
+    const translations = {
+      es: {
+        navProfile: 'Perfil',
+        navExp: 'Experiencia',
+        navEdu: 'Educación',
+        navProj: 'Proyectos',
+        navSkills: 'Habilidades',
+        edition: 'Edición Digital • Portfolio & Currículum',
+        cardHint: 'Pasa el cursor sobre la tarjeta para fijarla',
+        roleTag: 'Periodista & Diseñadora Gráfica',
+        bio: 'Graduada en el Programa Bilingüe de Periodismo y Diploma en Periodismo Global por la Universidad de Navarra. Apasionada por el diseño editorial, la narrativa visual y el desarrollo web (HTML/CSS), actualmente formo parte de la sección de diseño en <strong>El Diario Montañés</strong>, combinando rigor periodístico e impacto visual para crear historias digitales memorables.',
+        copyEmail: 'Copiar email',
+        expTitle: 'Experiencia Profesional',
+        exp1Date: 'Octubre 2024 — Actualidad',
+        exp1Role: 'Periodista y Diseñadora Gráfica',
+        exp1Desc: 'Integrante de la sección de diseño del periódico. Conceptualización visual, maquetación editorial, infografía y desarrollo de formatos especiales digitales con HTML, CSS y herramientas de visualización de datos para potenciar el storytelling periodístico.',
+        exp2Date: 'Septiembre 2024',
+        exp2Loc: 'Ejército de Tierra',
+        exp2Role: 'XX Jornadas de Corresponsales de Guerra',
+        exp2Org: 'Ejército Español',
+        exp3Date: 'Junio 2024 — Julio 2024',
+        exp3Badge: 'Prácticas Extracurriculares',
+        exp3Role: 'Departamento de Comunicación del Ejército',
+        exp3Org: 'Ejército Español',
+        projTitle: 'Proyectos, Premios y Méritos',
+        proj1Title: 'Matrícula de Honor en Trabajo Fin de Grado',
+        proj1Desc: 'Proyecto web periodístico interactivo: Hutopia.es. Diseño, narrativa digital y desarrollo web.',
+        proj2Title: 'Premio al Mejor Corto Documental',
+        proj2Desc: 'Cortometraje documental sobre adicciones (2024). Guion, realización y edición audiovisual.',
+        proj3Title: 'Matrícula de Honor en Edición Digital',
+        proj3Desc: 'Especial multimedia sobre Inteligencia Artificial desarrollado en WordPress y formatos digitales.',
+        otherTitle: 'Participación y Reconocimientos Académicos',
+        other1: 'Participación en <strong>"Joint Decision"</strong> en la Universidad de Navarra (2023).',
+        other2: 'Miembro del <strong>Club de Defensa y Seguridad</strong> de la Universidad de Navarra (2021–2023).',
+        other3: '<strong>Delegada de curso</strong> en 2º año de grado universitario (2021–2022).',
+        other4: '<strong>Premio en el certamen Vidiomas</strong> de ISSA School — Universidad de Navarra (2018).',
+        eduTitle: 'Educación',
+        edu1Title: 'Programa Bilingüe de Periodismo (en Inglés) + Diploma en Periodismo Global',
+        edu2Title: 'Estudio Intercultural (Intercultural Study)',
+        edu3Title: 'Intercambio Programa Erasmus',
+        skillsTitle: 'Habilidades',
+        skillCatDesign: 'Diseño Editorial & Creatividad',
+        skillCatWeb: 'Web & Visualización de Datos',
+        skillCatVideo: 'Vídeo & Motion Graphics',
+        langTitle: 'Idiomas',
+        langEs: 'Español',
+        langFr: 'Francés',
+        langEn: 'Inglés',
+        native: 'Nativo',
+        native2: 'Nativo'
+      },
+      en: {
+        navProfile: 'Profile',
+        navExp: 'Experience',
+        navEdu: 'Education',
+        navProj: 'Projects',
+        navSkills: 'Skills',
+        edition: 'Digital Edition • Portfolio & Resume',
+        cardHint: 'Hover over the card to pause animation',
+        roleTag: 'Journalist & Graphic Designer',
+        bio: 'Graduate of the Bilingual Journalism Program and Diploma in Global Journalism at the University of Navarra. Passionate about editorial design, visual storytelling, and web development (HTML/CSS), I am currently part of the design section at <strong>El Diario Montañés</strong> newspaper in Cantabria, combining journalism and design to create impactful digital stories.',
+        copyEmail: 'Copy email',
+        expTitle: 'Professional Experience',
+        exp1Date: 'October 2024 — Present',
+        exp1Role: 'Journalist and Graphic Designer',
+        exp1Desc: 'Member of the newspaper’s design section. Visual conceptualization, editorial layout, infographics, and development of special digital features using HTML, CSS, and data visualization tools to enhance journalistic storytelling.',
+        exp2Date: 'September 2024',
+        exp2Loc: 'Spanish Army',
+        exp2Role: 'XX War Correspondents Journeys',
+        exp2Org: 'Spanish Army',
+        exp3Date: 'June 2024 — July 2024',
+        exp3Badge: 'Extracurricular Internship',
+        exp3Role: 'Communication Department of the Army',
+        exp3Org: 'Spanish Army',
+        projTitle: 'Projects, Awards & Honors',
+        proj1Title: 'Honors in Bachelor’s Thesis (2024)',
+        proj1Desc: 'Interactive journalistic web project: Hutopia.es. Digital design, storytelling, and web development.',
+        proj2Title: 'Award for Best Short Documentary (2024)',
+        proj2Desc: 'Short documentary on drug addictions. Scriptwriting, directing, and audiovisual editing.',
+        proj3Title: 'Honors in Digital Media Editing (2023)',
+        proj3Desc: 'Multimedia special on Artificial Intelligence built with WordPress and digital formats.',
+        otherTitle: 'Academic Participation & Awards',
+        other1: 'Participation in <strong>"Joint Decision"</strong> at the University of Navarra (2023).',
+        other2: 'Participation in the <strong>Defence and Security Club</strong> of the University of Navarra (2021–2023).',
+        other3: '<strong>Class Delegate</strong> in the 2nd year of undergraduate studies (2021–2022).',
+        other4: '<strong>Prize at the Vidiomas competition</strong> of ISSA School — University of Navarra (2018).',
+        eduTitle: 'Education',
+        edu1Title: 'Bilingual Journalism Program (in English) + Diploma in Global Journalism',
+        edu2Title: 'Intercultural Study',
+        edu3Title: 'Exchange with the Erasmus Program',
+        skillsTitle: 'Skills',
+        skillCatDesign: 'Editorial Design & Creativity',
+        skillCatWeb: 'Web & Data Visualization',
+        skillCatVideo: 'Video & Motion Graphics',
+        langTitle: 'Languages',
+        langEs: 'Spanish',
+        langFr: 'French',
+        langEn: 'English',
+        native: 'Native',
+        native2: 'Native'
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'es' ? 'en' : 'es';
+      const btn = document.getElementById('lang-toggle');
+      btn.innerHTML = currentLang === 'es'
+        ? 'ES / <span class="text-[#FC7A1E]">EN</span>'
+        : '<span class="text-[#FC7A1E]">ES</span> / EN';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) {
+          el.innerHTML = translations[currentLang][key];
+        }
+      });
+    }
+  </script>
+</body>
+</html>
